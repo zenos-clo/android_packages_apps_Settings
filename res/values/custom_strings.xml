@@ -1,3 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+
+    <!-- Black theme for dark mode -->
+    <string name="berry_black_theme_title">Pure black</string>
+    <string name="berry_black_theme_purpose" translatable="false">Whether the pure dark theme is enabled</string>
+    <string name="berry_black_theme_summary">Pure black background for dark theme</string>
 </resources>
