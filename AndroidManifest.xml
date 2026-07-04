@@ -6372,5 +6372,19 @@ SPDX-License-Identifier: BSD-3-Clause-Clear -->
             android:excludeFromRecents="true"
             android:taskAffinity="com.android.settings.applock"
             android:launchMode="singleTask" />
+
+        <!-- System Updates -->
+        <activity
+            android:name="com.google.android.settings.update.SoftwareUpdateActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="com.google.android.settings.update.SOFTWARE_UPDATE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                android:value="@string/menu_key_system"/>
+        </activity>
     </application>
 </manifest>
