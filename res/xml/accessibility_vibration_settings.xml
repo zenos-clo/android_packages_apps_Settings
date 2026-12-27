@@ -111,17 +111,17 @@
         android:key="accessibility_incall_vibration_category"
         android:title="@string/incall_vibration_category" >
 
-        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="vibrate_on_connect"
             android:title="@string/incall_vibrate_connect_title"
             android:defaultValue="true" />
 
-        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="vibrate_on_callwaiting"
             android:title="@string/incall_vibrate_call_wait_title"
             android:defaultValue="true" />
 
-        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
             android:key="vibrate_on_disconnect"
             android:title="@string/incall_vibrate_disconnect_title"
             android:defaultValue="true" />
