@@ -289,7 +289,9 @@ class BluetoothBatteryIndicator @JvmOverloads constructor(
     }
 
     fun Drawable.toBitmap(): Bitmap {
-        val bitmap = createBitmap(intrinsicWidth, intrinsicHeight)
+        val width = if (intrinsicWidth > 0) intrinsicWidth else deviceIconRect.width().toInt().coerceAtLeast(1)
+        val height = if (intrinsicHeight > 0) intrinsicHeight else deviceIconRect.height().toInt().coerceAtLeast(1)
+        val bitmap = createBitmap(width, height)
         val canvas = Canvas(bitmap)
         setBounds(0, 0, canvas.width, canvas.height)
         draw(canvas)
