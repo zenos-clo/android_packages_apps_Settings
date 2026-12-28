@@ -51,18 +51,24 @@
     <string name="pif_active_config">Active configuration</string>
     <string name="pif_active_model">Spoofing %1$s</string>
     <string name="pif_active_model_canary">Spoofing %1$s · Canary</string>
+    <string name="pif_android_canary">Android Canary</string>
+    <string name="pif_android_version">Android %1$d</string>
+    <string name="pif_android_version_qpr">Android %1$d QPR%2$d</string>
     <string name="pif_beta_build">Beta build</string>
     <string name="pif_canary_build">Canary build</string>
     <string name="pif_channel_canary_release">Canary release</string>
     <string name="pif_channel_canary_release_summary">Newest Canary build from the Android Flash Tool</string>
-    <string name="pif_channel_latest_release">Latest release</string>
+    <string name="pif_channel_latest_release">Beta release</string>
     <string name="pif_channel_latest_release_summary">Fingerprint from the current beta OTA</string>
+    <string name="pif_channel_qpr_release">QPR release</string>
+    <string name="pif_channel_qpr_release_summary">Fingerprint from the newest QPR beta OTA</string>
     <string name="pif_config_loaded">Configuration loaded</string>
     <string name="pif_delete_message">This configuration file will be permanently removed.</string>
     <string name="pif_delete_title">Delete %s?</string>
     <string name="pif_deleted">Deleted %s</string>
     <string name="pif_edit_fingerprint_hint">Format: brand/product/device:release/id/incremental:type/tags. Brand, product, device, release, ID, incremental, type and tags are taken from it.</string>
     <string name="pif_failed">Failed: %s</string>
+    <string name="pif_file_too_large">Config file is too large</string>
     <string name="pif_fetch_pixel_beta">Fetch Pixel fingerprint</string>
     <string name="pif_fetched_model">Fetched fingerprint for %s</string>
     <string name="pif_fetching">Fetching from Google…</string>
@@ -92,6 +98,7 @@
     <string name="pif_no_config">No configuration loaded</string>
     <string name="pif_no_config_summary">Fetch a Pixel fingerprint or import a configuration file</string>
     <string name="pif_no_devices_found">No devices found</string>
+    <string name="pif_not_a_config">Not a valid PIF config</string>
     <string name="pif_patch_age">%1$dd old</string>
     <string name="pif_patch_summary">Security patch %1$s</string>
     <string name="pif_reset_flags_message">All spoofing and logging options go back to their defaults. The fingerprint is kept.</string>
@@ -108,6 +115,7 @@
     <string name="pif_verbose_logs_detailed">Detailed</string>
     <string name="pif_verbose_logs_full">Full</string>
     <string name="pif_verbose_logs_off">Off</string>
+    <string name="pif_write_failed">Could not save config</string>
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
     <string name="search_apps">Search apps</string>
     <string name="show_system_apps">Show system apps</string>
@@ -132,6 +140,7 @@
     <string name="ts_delete_keybox_message">The keybox will be permanently removed.</string>
     <string name="ts_delete_keybox_title">Delete keybox?</string>
     <string name="ts_failed">Failed: %s</string>
+    <string name="ts_file_too_large">File is too large</string>
     <string name="ts_flag_chain_message">The keybox certificate chain does not verify (%1$s). The file may be corrupted or tampered with.</string>
     <string name="ts_flag_chain_title">Invalid certificate chain</string>
     <string name="ts_flag_expired_message">A certificate in this keybox expired on %1$s. Attestation with it will fail.</string>
@@ -202,6 +211,7 @@
     <string name="ts_verification_leaf_count">%1$d leaf</string>
     <string name="ts_verification_mode">Verification mode</string>
     <string name="ts_verification_skip_count">%1$d skip</string>
+    <string name="ts_write_failed">Could not save to settings</string>
     <plurals name="ts_added_installed_count">
         <item quantity="one">Added %d app</item>
         <item quantity="other">Added %d apps</item>

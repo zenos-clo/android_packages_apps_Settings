@@ -36,8 +36,8 @@ import com.android.settings.R
 
 /** Dialog shown over the Play Integrity Fix screen. The fragment sets it, [PifDialogs] renders it. */
 internal sealed interface PifDialog {
-    object Channel : PifDialog
-    class DevicePicker(val names: List<String>, val selected: Int) : PifDialog
+    class Channel(val selected: Int) : PifDialog
+    class DevicePicker(val names: List<String>, val selected: Int, val subtitle: String?) : PifDialog
     object Delete : PifDialog
     object ResetFlags : PifDialog
     class VerboseLogs(val entries: List<String>, val selected: Int) : PifDialog
@@ -62,7 +62,7 @@ internal class PifUiState {
 
 internal interface PifActions {
     fun onFetch()
-    fun onPickChannel(canary: Boolean)
+    fun onPickChannel(channel: PifFetcher.PifChannel)
     fun onPickDevice(index: Int)
     fun onImport()
     fun onDelete()
@@ -341,27 +341,34 @@ private fun PifEditDialog(
     )
 }
 
+internal fun channelLabel(channel: PifFetcher.PifChannel) = when (channel) {
+    PifFetcher.PifChannel.LATEST_RELEASE -> R.string.pif_channel_latest_release
+    PifFetcher.PifChannel.QPR -> R.string.pif_channel_qpr_release
+    PifFetcher.PifChannel.CANARY -> R.string.pif_channel_canary_release
+}
+
+private fun channelSummary(channel: PifFetcher.PifChannel) = when (channel) {
+    PifFetcher.PifChannel.LATEST_RELEASE -> R.string.pif_channel_latest_release_summary
+    PifFetcher.PifChannel.QPR -> R.string.pif_channel_qpr_release_summary
+    PifFetcher.PifChannel.CANARY -> R.string.pif_channel_canary_release_summary
+}
+
 @Composable
 private fun PifDialogs(state: PifUiState, actions: PifActions) {
     val dismiss = { state.dialog = null }
     when (val dialog = state.dialog) {
         null -> Unit
-        PifDialog.Channel -> SpoofChoiceDialog(
+        is PifDialog.Channel -> SpoofChoiceDialog(
             title = stringResource(R.string.pif_select_channel),
-            options = listOf(
-                stringResource(R.string.pif_channel_latest_release),
-                stringResource(R.string.pif_channel_canary_release),
-            ),
-            summaries = listOf(
-                stringResource(R.string.pif_channel_latest_release_summary),
-                stringResource(R.string.pif_channel_canary_release_summary),
-            ),
-            selected = -1,
-            onPick = { actions.onPickChannel(canary = it == 1) },
+            options = PifFetcher.CHANNELS.map { stringResource(channelLabel(it)) },
+            summaries = PifFetcher.CHANNELS.map { stringResource(channelSummary(it)) },
+            selected = dialog.selected,
+            onPick = { actions.onPickChannel(PifFetcher.CHANNELS[it]) },
             onDismiss = dismiss,
         )
         is PifDialog.DevicePicker -> SpoofChoiceDialog(
             title = stringResource(R.string.pif_select_device),
+            subtitle = dialog.subtitle,
             options = dialog.names,
             selected = dialog.selected,
             onPick = actions::onPickDevice,

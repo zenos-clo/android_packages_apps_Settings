@@ -843,6 +843,7 @@ fun SpoofChoiceDialog(
     onPick: (Int) -> Unit,
     onDismiss: () -> Unit,
     summaries: List<String?> = emptyList(),
+    subtitle: String? = null,
 ) {
     SpoofDialog(
         onDismissRequest = onDismiss,
@@ -854,6 +855,14 @@ fun SpoofChoiceDialog(
                     .heightIn(max = 420.dp)
                     .verticalScroll(rememberScrollState()),
             ) {
+                subtitle?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
+                    )
+                }
                 options.forEachIndexed { index, option ->
                     Row(
                         modifier = Modifier
