@@ -117,6 +117,7 @@
     <string name="pif_verbose_logs_off">Off</string>
     <string name="pif_write_failed">Could not save config</string>
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
+    <string name="reset">Reset</string>
     <string name="search_apps">Search apps</string>
     <string name="show_system_apps">Show system apps</string>
     <string name="spoof_wipe_confirm">Clear data</string>
