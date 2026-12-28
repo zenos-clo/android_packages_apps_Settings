@@ -41,4 +41,13 @@
     <string name="incall_vibrate_call_wait_title">Vibrate on call waiting</string>
     <string name="incall_vibrate_disconnect_title">Vibrate on disconnect</string>
 
+    <!-- Quick Settings minimal tile style -->
+    <string name="qs_tile_style_category_title">Quick Settings</string>
+    <string name="qs_tile_style_minimal_title">Minimal style</string>
+    <string name="qs_tile_style_minimal_summary">Use minimal style for QS tiles</string>
+    <string name="qs_tile_style_minimal_invert_title">Invert tile shape</string>
+    <string name="qs_tile_style_minimal_invert_summary">Invert the shape of the minimal style tiles</string>
+    <string name="qs_use_modified_tile_spacing_title">Use modified tile spacing</string>
+    <string name="qs_use_modified_tile_spacing_summary">Use modified tile spacing for proper symmetry</string>
+
 </resources>

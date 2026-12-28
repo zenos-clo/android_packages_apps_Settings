@@ -249,4 +249,28 @@
             android:title="@string/display_vr_pref_title"
             android:fragment="com.android.settings.display.VrDisplayPreferencePicker"/>
     </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="qs_tile_style_category"
+        android:title="@string/qs_tile_style_category_title">
+
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
+            android:key="qs_tile_style_minimal"
+            android:title="@string/qs_tile_style_minimal_title"
+            android:summary="@string/qs_tile_style_minimal_summary"
+            android:defaultValue="false" />
+
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
+            android:key="qs_tile_style_minimal_invert"
+            android:title="@string/qs_tile_style_minimal_invert_title"
+            android:summary="@string/qs_tile_style_minimal_invert_summary"
+            android:dependency="qs_tile_style_minimal"
+            android:defaultValue="false" />
+
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
+            android:key="qs_use_modified_tile_spacing"
+            android:title="@string/qs_use_modified_tile_spacing_title"
+            android:summary="@string/qs_use_modified_tile_spacing_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
 </PreferenceScreen>
